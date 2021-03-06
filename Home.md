@@ -1,6 +1,6 @@
 Welcome to the **WLED Realtime Smoothing** wiki!
 
-<div align="right">
+<div align="right" style="float:right;">
       <a href="https://www.youtube.com/watch?v=uZ52QPZrdwA">
          <img src="https://img.youtube.com/vi/uZ52QPZrdwA/0.jpg" style="width:50%">
       </a>
