@@ -1,13 +1,5 @@
 Welcome to the **WLED Realtime Smoothing** wiki!
 
-<div align="right" style="float:right;">
-      <a href="https://www.youtube.com/watch?v=uZ52QPZrdwA">
-         <img src="https://img.youtube.com/vi/uZ52QPZrdwA/0.jpg" style="width:50%">
-      </a>
-</div>
-
-
-
 This fork contains an implementation of _Realtime Smoothing_ (RTS) in WLED.   RTS smooths the playback of periodically delivered [Realtime UDP](https://github.com/Aircoookie/WLED/wiki/UDP-Realtime-Control) data.  It works by:
 
 * Allocating a pre-specified number of buffers (default: 5) in a ring to "store up" and "play back" frames at _just the right time_;
@@ -15,6 +7,16 @@ This fork contains an implementation of _Realtime Smoothing_ (RTS) in WLED.   RT
 * Maintaining a target _bin fullness_ (default: 1/2 #bins + 1) using active feedback control, _guiding_ the `deltaT` interval up or down by an amount proportional to the (time-smoothed) error.
 
 Tested on ESP32 with 232 LEDs. 
+
+## Realtime Smoothing in action
+
+Click to play:
+<div align="left">
+      <a href="https://www.youtube.com/watch?v=uZ52QPZrdwA">
+         <img src="https://img.youtube.com/vi/uZ52QPZrdwA/0.jpg" style="width:100%">
+      </a>
+</div>
+
 
 ## Enabling
 
