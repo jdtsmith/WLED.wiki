@@ -1,10 +1,12 @@
+Welcome to the **WLED Realtime Smoothing** wiki!
+
 <div align="left">
       <a href="https://www.youtube.com/watch?v=uZ52QPZrdwA">
-         <img src="https://img.youtube.com/vi/uZ52QPZrdwA/0.jpg" style="width:100%;">
+         <img src="https://img.youtube.com/vi/uZ52QPZrdwA/0.jpg" style="width:50%; float:right">
       </a>
 </div>
 
-Welcome to the **WLED Realtime Smoothing** wiki!
+
 
 This fork contains an implementation of _Realtime Smoothing_ (RTS) in WLED.   RTS smooths the playback of periodically delivered [Realtime UDP](https://github.com/Aircoookie/WLED/wiki/UDP-Realtime-Control) data.  It works by:
 
