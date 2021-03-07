@@ -48,13 +48,13 @@ monitor_flags =
 ## Other compile options
 
 ```ini
-RTS_MAX_PACKETS_PER_UPDATE=4 # for multiple packets per frame (default: 1)
-RTS_MAX_SIZE=932 # if you know your max packet size, defaults to `UDP_IN_MAX` (1472)
+RTS_MAX_PACKETS_PER_UPDATE=4 # multiple packets per frame (default: 1)
+RTS_MAX_SIZE=932 # max packet size in bytes (default: `UDP_IN_MAX` (1472))
 RTS_N_FRAME=7 # Size of the ring frame buffer (default: 5)
 RTS_MAX_GUIDE=0.15 # Maximum guide fraction for deltaT feedback control (default: 0.1)
-RTS_SIGMA_CUT=10 # Number of standard deviations above deltaT for frames to be excluded from the statistics (default: 8)
-RTS_EMA_BINS=1000 # Typical average age of bins in exponential moving average of deltaT (in deltaT units) (default: 500)
-RTS_TARGET=5 # The target ring frame buffer "fullness" feedback control tries to maintain.  Can be decimal.
+RTS_SIGMA_CUT=10 # Number of standard deviations above deltaT frames will be excluded from the statistics (default: 8)
+RTS_EMA_BINS=1000 # Typical average age of bins in the exponential moving average of deltaT (in units of deltaT) (default: 500)
+RTS_TARGET=4 # The target ring frame buffer "fullness" feedback control tries to maintain.  Can be decimal.
 ```
 
 ## Anatomy of an RTS log update 
@@ -93,5 +93,5 @@ Here's what it looks like (though with nicer colors):
 1. **What if packets are swallowed by my network?** This will just look like a high `deltaT` outlier and RTS will smoothly guide the buffer back to target fullness. You probably won't notice. 
 1. **How do I tune this?** First option: don't.  Defaults should work quite well.  Otherwise, enable the logs (see above) and check the fraction of time you ran dry or overflowed.  Should be <1% once it stabilizes.  If it's more, try increasing `RTS_N_FRAME`.  If there are lots of overflows compared to dry times, you probably have a "long tail" of late arriving packets: try reducing (slightly) `RTS_SIGMA_CUT` (and visa versa for the opposite situation).  Or maybe move `RTS_TARGET` away from the problematic side of the buffer (too empty or too full).  Don't move this much though: for every bunch of late packets, a bunch rapidly arriving ones will show up soon!
 1. **Will RTS remove _all_ WiFi related artifacts?** No, it can't.  Rarely, a group of packets are _really late_ and the buffer will have run dry.  In practice these hiccups are rare and if you get them often, you should check your network. 
-1. **Does RTS smooth, invent, or throw out data?** No.  All data are shown as received, just at a (more) uniform time interval than their arrival times. 
-1. **Does RTS work for ES131, Artnet, TPM2.net, etc.?**  No, for now it is limited to the "plain" UDP protocols supported by WLED.  Note that multi-packet frames are only supported by DNRGB and DNRGBW protocols.  Adding support for the other sync protocols is under consideration. 
+1. **Does RTS smooth, invent, or throw out data?** No.  All data are shown as received, just at a (more) uniform time interval than their scatter shot arrival times. 
+1. **Does RTS work for ES131, Artnet, TPM2.net, etc.?**  No, for now it is limited to the "plain" UDP protocols supported by WLED.  Note that multi-packet frames are only supported by the DNRGB and DNRGBW protocols.  Adding support for the other sync protocols is under consideration. 
