@@ -4,7 +4,7 @@ This fork contains an implementation of _Realtime Smoothing_ (RTS) in WLED.   RT
 
 * Allocating a pre-specified number of buffers (default: 5) in a ring to "store up" and "play back" frames at _just the right time_;
 * Inferring the average and spread of the time interval between frame arrivals (`deltaT`) using an initial training phase, followed by a long time base sigma-clipped exponential moving average;
-* Maintaining a target _bin fullness_ (default: 1/2 #bins + 1) using active feedback control, _guiding_ the `deltaT` interval up or down by an amount proportional to the (time-smoothed) error.
+* Maintaining a target _bin fullness_ (default: 1/2 #bins + 1) using active feedback control, _guiding_ the `deltaT` interval up or down by an amount proportional to the time-smoothed error.
 
 Tested on ESP32 with 232 LEDs. 
 
