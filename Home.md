@@ -78,7 +78,7 @@ Here's what it looks like:
 
 ## Frequent Questions:
 
-1. **Does this really work?** Yes (at least for 1 or few packets per frame, down to ~15ms frame intervals).  See [this video of RTS in action](https://youtu.be/uZ52QPZrdwA). 
+1. **Does this really work?** Yes (at least for one or a few packets per frame, up to 60Hz frame rates or so).  See [this video of RTS in action](https://youtu.be/uZ52QPZrdwA).
 1. **Multiple Packets?  Do tell!** The `DNRGB` and new `DNRGBW` WLED UDP protocols are specifically designed to allow multiple packets per update.  This is to get around the 1472 byte UDP packet limit.  They work by specifying a starting index, followed by all the pixel data. RTS tracks these packets by recording the minimum such starting index seen, and calling that the start of a new frame when it arrives. In practice this means senders should send the lowest index frame first. Note that packet loss on-device is currently a strong possibility with multi-packet frames.  A new method to avoid this is being explored. 
 1. **Doesn't RTS introduce additional latency?** Yes, approximately `RTS_TARGET * deltaT` worth.  This the price you pay for reducing _jitter_ (i.e. variation) in the playback interval.  You can reduce latency this by decreasing `RTS_N_FRAME`, at the cost of more overflow/dry buffer events. For modest playback speeds (below 30Hz), 3 buffers may suffice. 
 1. **Is this suitable for sound reactive animations?** Depends. First, does the realtime system deliver frame updates at a (relatively) fixed rate (like 30Hz, 42Hz, etc.).  Some variation is fine; RTS will consider that extra jitter and respond accordingly.  
