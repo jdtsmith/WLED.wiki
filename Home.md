@@ -48,10 +48,10 @@ monitor_flags =
 ## Other compile options
 
 ```ini
-RTS_MAX_PACKETS_PER_UPDATE=4 # multiple packets per frame (default: 1)
+RTS_MAX_PACKETS_PER_UPDATE=4 # max number of packets per frame (default: 1)
 RTS_MAX_SIZE=932 # max packet size in bytes (default: `UDP_IN_MAX` (1472))
 RTS_N_FRAME=7 # Size of the ring frame buffer (default: 5)
-RTS_MAX_GUIDE=0.15 # Maximum guide fraction for deltaT feedback control (default: 0.1)
+RTS_MAX_GUIDE=0.15 # Maximum "guide fraction" for deltaT feedback control (default: 0.1)
 RTS_SIGMA_CUT=10 # Number of standard deviations above deltaT frames will be excluded from the statistics (default: 8)
 RTS_EMA_BINS=1000 # Typical average age of bins in the exponential moving average of deltaT (in units of deltaT) (default: 500)
 RTS_TARGET=4 # The target ring frame buffer "fullness" feedback control tries to maintain.  Can be decimal.
