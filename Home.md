@@ -70,6 +70,8 @@ Here's what it looks like (though with nicer colors):
         deltaT: 20.051±4.398 ms (min_index: 0)
 ```
 
+
+
 * `Total Samples`: total number of frames (which could consist of multiple packets) which have arrived. Note that RTS fully resets when WLED determines that realtime sending has ended. 
 * `avg`: The average fullness of the bin since the last log update (represented by the bar) .
 * `Guide Offset`: the current percentage change being applied by the feedback control to the measured `deltaT` interval. You want this to be relatively near 0%.
