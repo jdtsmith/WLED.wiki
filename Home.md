@@ -61,16 +61,9 @@ RTS_TARGET=4 # The target ring frame buffer "fullness" feedback control tries to
 
 When `DEBUG_RTS` (and `WLED_DEBUG`) are enabled, updates are given over the microcontroller's serial output every 5s.  This can be used to diagnose the quality of your network and tune RTS performance if necessary.  Please disable when not in use. 
 
-Here's what it looks like (though with nicer colors):
-```
->>Realtime Smooth: 2199 total samples |█████████████▌      | (avg: 3.377/5)
-        Guide Offset: -1.50%, Bin error 0.374
-        Dry 2 (0.091%), Overflowed 6 (0.273%), Outliers: 3 (0.136%)
-        Packets – waiting: 27, missed: 0
-        deltaT: 20.051±4.398 ms (min_index: 0)
-```
+Here's what it looks like:
 
-
+![RTS Debug](https://user-images.githubusercontent.com/93749/111718542-78b70480-8830-11eb-9fb8-3169fa333031.png)
 
 * `Total Samples`: total number of frames (which could consist of multiple packets) which have arrived. Note that RTS fully resets when WLED determines that realtime sending has ended. 
 * `avg`: The average fullness of the bin since the last log update (represented by the bar) .
