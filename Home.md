@@ -59,7 +59,7 @@ RTS_TARGET=4 # The target ring frame buffer "fullness" feedback control tries to
 
 ## Anatomy of an RTS log update 
 
-When `DEBUG_RTS` (and `WLED_DEBUG`) are enabled, updates are given over the microcontroller's serial output every 5s.  This can be used to diagnose the quality of your network and tune RTS performance if necessary.  Please disable when not in use. 
+When `DEBUG_RTS` (and `WLED_DEBUG`) are enabled, updates are given over the microcontroller's serial output every 4s.  This can be used to diagnose the quality of your network and tune RTS performance if necessary.  Please disable when not in use. 
 
 Here's what it looks like:
 
