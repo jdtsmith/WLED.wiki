@@ -69,9 +69,9 @@ Here's what it looks like:
 * `avg`: The average fullness of the bin since the last log update (represented by the bar) .
 * `Guide Offset`: the current percentage change being applied by the feedback control to the measured `deltaT` interval. You want this to be relatively near 0%.
 * `Bin error`: Very recent average difference between the target and actual buffer fullness.
-* `Dry`: The number of times the frame buffer "ran dry". 
-* `Overflowed`: The number of times the frame buffer "overflowed". 
-* `Outliers`: The number of frames that were too late and so excluded from the `deltaT` statistics. 
+* `Dry`: The number and percentage of times the frame buffer "ran dry". 
+* `Overflowed`: The number and percentage of times the frame buffer "overflowed". 
+* `Outliers`: The number of frames that were so late they got excluded from the `deltaT` statistics. 
 * `Packets waiting`: How many packets were waiting during each notifications check (mostly internal detail).
 * `Packets missed`: How many packets were missed by the polling.  Only non-zero for multi-packet updates (`RTS_MAX_PACKETS_PER_UPDATE` > 1).  Note that this number assumes that your sender sends precisely `RTS_MAX_PACKETS_PER_UPDATE` for each frame (which isn't required). 
 * `deltaT`: RTS's current guided estimate of the interval in milliseconds between updates ("frames"), and the standard deviation in that time estimate. 
